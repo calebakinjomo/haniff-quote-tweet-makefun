@@ -45,11 +45,23 @@ try {
   process.exit(1);
 }
 
-// Sanity: the copied POST.json must name the same play code as this program.
+// Sanity: the copied POST.json must name the same play code, draft text and
+// quoted post as this program, so the JSON artifact can never drift from
+// the constants the checks above validate.
 const post = JSON.parse(readFileSync(join(OUTPUT_DIR, 'POST.json'), 'utf8')) as {
   play_code?: string;
+  draft_text?: string;
+  quoted_post?: string;
 };
 if (post.play_code !== PLAY_CODE) {
   console.error(`POST.json play_code ${post.play_code} does not match ${PLAY_CODE}`);
+  process.exit(1);
+}
+if (post.draft_text !== POST_TEXT) {
+  console.error('POST.json draft_text does not match POST_TEXT');
+  process.exit(1);
+}
+if (post.quoted_post !== QUOTED_POST_URL) {
+  console.error(`POST.json quoted_post ${post.quoted_post} does not match ${QUOTED_POST_URL}`);
   process.exit(1);
 }
